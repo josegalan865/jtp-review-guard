@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/jtp_guard.py\" || exit 2"}
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": ["SavePlugin", "SendMessage", "ListAgents", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup", "Monitor",
+             "WebFetch", "WebSearch", "Skill", "Agent", "Workflow", "Write", "Edit", "NotebookEdit", "SendUserFile", "Read", "Glob", "Grep"]
+  },
+  "crossSessionInbound": "refuse",
+  "disableClaudeAiConnectors": true,
+  "enableArtifact": false
+}
